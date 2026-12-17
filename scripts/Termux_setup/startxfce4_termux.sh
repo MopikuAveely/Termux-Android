@@ -1,8 +1,15 @@
 #!/data/data/com.termux/files/usr/bin/bash
 # Script by: DroidMaster. Modified by: Mopiku.
 
-# Kill open X11 processes
+# Kill open X11, graphical server, and PulseAudio processes
 kill -9 $(pgrep -f "termux.x11") 2>/dev/null
+if pgrep -f pulseaudio >/dev/null; then
+  pkill -f pulseaudio
+fi
+
+if pgrep -f virgl_test_server_android >/dev/null; then
+  pkill -f virgl_test_server_android
+fi
 
 # Enable PulseAudio over Network
 pulseaudio --start --load="module-native-protocol-tcp auth-ip-acl=127.0.0.1 auth-anonymous=1" --exit-idle-time=-1
@@ -29,8 +36,11 @@ env DISPLAY=:0 GALLIUM_DRIVER=virpipe MESA_GL_VERSION_OVERRIDE=4.0 dbus-launch -
 sleep 2
 clear
 
-# If user log-out, force-close server and Termux-X11 application on Android
+# End script processes
 pkill -f termux-x11
+pkill -f virgl_test_server_android
+pkill -f pulseaudio
 am force-stop com.termux.x11 > /dev/null 2>&1
+
 
 exit 0

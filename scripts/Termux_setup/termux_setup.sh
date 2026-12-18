@@ -267,7 +267,7 @@ cat << 'EOF' > ~/.bashrc
 # Script shortcuts.
 alias xfceD="~/.scripts/startxfce4_termux.sh &"
 alias kdeD="~/.scripts/startkde_termux.sh &"
-alias Xorg11="~/.scripts/start_x11.sh
+alias Xorg11="~/.scripts/start_x11.sh"
 
 # Command shortcuts.
 alias slist="du -ah --max-depth=1"

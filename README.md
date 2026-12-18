@@ -107,6 +107,10 @@ After finished, to apply the change, please login-out and login-in.
       <td>To start KDE Plasma desktop.</td>
     </tr>
     <tr>
+      <td>Xorg11</td>
+      <td>For running command or app inside X11 (no DE.)</td>
+    </tr>
+    <tr>
       <td>killx11</td>
       <td>To force-close X11 server. </td>
     </tr>

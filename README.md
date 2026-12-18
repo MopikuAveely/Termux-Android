@@ -2,7 +2,7 @@
 
 Termux is a Linux terminal environment, you can connect server via SSH, programing using Nano, Vim, and any terminal-based apps.
 
-Working on desktop environment: coding with VS Code, LibreOffice for office work, and other applications. (Note that not all Applications support Termux.)
+Working on desktop environment: coding with VS Code, LibreOffice for office work, and other applications (note that not all Applications support Termux.)
 
 For the desktop, i recommend you to use XFCE4, also you can choose KDE Plasma as your main desktop, or both, but, KDE Plasma is a little heavier than XFCE4.
 
@@ -48,7 +48,7 @@ For the desktop, i recommend you to use XFCE4, also you can choose KDE Plasma as
 you need to install:
 
 * [Termux F-Droid](https://f-droid.org/packages/com.termux) (not the beta version.)
-* [Termux:X11](https://github.com/termux/termux-x11/releases/tag/nightly) universal debug apk.
+* [Termux:X11](https://github.com/termux/termux-x11/releases/tag/nightly) apk.
 
 in order for a full Linux desktop.
 
@@ -86,7 +86,7 @@ After finished, to apply the change, please login-out and login-in.
 ---
 <br>
 
-# 📋 Shortcuts menu:<a name=shortcuts-menu>
+# 📋 Shortcuts menu<a name=shortcuts-menu>
 <table>
   <thead>
     <tr>

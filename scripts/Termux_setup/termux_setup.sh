@@ -249,8 +249,8 @@ if [ ! -f ~/.scripts/start_x11.sh ]; then
 
   # End script processes
   pkill -f termux-x11
-  pkill virgl_test_server_android
-  pkill pulseaudio
+  pkill -f virgl_test_server_android
+  pkill -f pulseaudio
   am force-stop com.termux.x11 > /dev/null 2>&1
 
   exit 0

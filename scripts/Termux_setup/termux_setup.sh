@@ -78,10 +78,10 @@ fi
 mkdir -p ~/.scripts/
 
 # Desktop environment selection
+desktop="true"
 show_menu() {
     CHOICE=$(dialog --clear \
                 --title "SELECT YOUR DESKTOP ENVIRONMENT" \
-				--no-cancel \
                 --menu "It's touch screen, or you can use arrow bottons on your external key bar to select. Enter to confirm." \
                 11 45 2 \
                 1 "XFCE4" \
@@ -112,12 +112,26 @@ show_menu() {
             script2="startkde_termux.sh"
             ln -sf ~/.scripts/startkde_termux.sh ~/.D
             ;;
+		*)
+			clear
+			PACKAGES=(
+			  ristretto
+			  xfwm4
+			  thunar
+			  thunar-archive-plugin
+			)
+			desktop="false"
     esac
 }
 
 show_menu
 
-echo -e "\e[0;32mInstalling desktop environment...\e[0m"
+if [ "$desktop" = "false" ]; then
+  echo -e "\e[0;33mNo desktop selected.\e[0m"
+  else
+    echo -e "\e[0;32mInstalling desktop environment...\e[0m"
+fi
+
 for p in "${PACKAGES[@]}"; do
   install_with_retries "$p" 3
 done
@@ -240,12 +254,12 @@ if [ ! -f ~/.scripts/start_x11.sh ]; then
   # Start graphical server
   virgl_test_server_android >/dev/null &
 
-  # Export display with GPU acceleration on port: 0 and launch DBus
-  env DISPLAY=:0 GALLIUM_DRIVER=virpipe MESA_GL_VERSION_OVERRIDE=4.0 dbus-launch --exit-with-session xfwm4 &
+  # Export display on port: 0 Launch DBus and WM
+  env GALLIUM_DRIVER=virpipe MESA_GL_VERSION_OVERRIDE=4.0 DISPLAY=:0 dbus-launch --exit-with-session xfwm4 &
 
   # Run command on port: 0
   export DISPLAY=:0 >/dev/null
-  $line
+  GALLIUM_DRIVER=virpipe MESA_GL_VERSION_OVERRIDE=4.0 $line
 
   # End script processes
   pkill -f termux-x11
@@ -277,22 +291,20 @@ EOF
 # .bash_profile
 cat << 'EOF' > ~/.bash_profile
 # Login desktop confirmation.
-echo
-read -p "Login desktop? (y/N): " -n 1 -r
-if [[ $REPLY =~ ^[Yy]$ ]]
-then
+if [ -f ~/.D ]; then
+  echo
+  read -p "Login desktop? (y/N): " -n 1 -r
+  if [[ $REPLY =~ ^[Yy]$ ]]; then
     clear
     echo "Entering desktop mode..."
-    if [ -f ~/.D ]; then
-      ~/.D
-    fi
+    ~/.D
+  fi
 fi
 clear
 
 # Calling .bashrc if the file exists.
-if [ -f ~/.bashrc ]
-then
-    source ~/.bashrc
+if [ -f ~/.bashrc ]; then
+  source ~/.bashrc
 fi
 EOF
 
@@ -310,7 +322,7 @@ if [ ! -d ~/storage ]; then
     termux-setup-storage
     else
       echo
-      echo "Skipped."
+      echo "Skip."
     fi
 fi
 

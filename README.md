@@ -4,7 +4,7 @@ Termux is a Linux terminal environment, you can connect server via SSH, programi
 
 Working on desktop environment: coding with VS Code, LibreOffice for office work, and other applications (note that not all applications support Termux.)
 
-For the desktop, i recommend you to use XFCE4, also you can choose KDE Plasma as your main desktop, or none, but, KDE Plasma is heavier than XFCE4.
+For the desktop, i recommend you to use XFCE4, also you can choose KDE Plasma as your main desktop, but, KDE Plasma is heavier than XFCE4, or none of them.
 
 (OPTIONAL) running Arch Linux ARM64 PRoot with KDE Plasma or XFCE4 desktop, (I only know two DE installation for Arch Linux.) or other Linux Distros on proot-distro for many apps support compared to Termux native.
 

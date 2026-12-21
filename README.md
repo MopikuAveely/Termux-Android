@@ -36,7 +36,7 @@ For the desktop, i recommend you to use XFCE4, also you can choose KDE Plasma as
 
 | XFCE4 | KDE Plasma |
 |---------------------------------------------|---------------------------------------------|
-| <img src="/Documentation/images/termux_xfce4.jpg"/> | <img src="/Documentation/images/termux_kde.jpg"/> |
+| <img src="/Documentation/images/XFCE_Desk_Preview.jpg"/> | <img src="/Documentation/images/Plasma_Desk_Preview.jpg"/> |
 
 
 ---

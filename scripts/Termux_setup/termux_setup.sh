@@ -77,8 +77,18 @@ fi
 # Make .scripts directory in user's home directory
 mkdir -p ~/.scripts/
 
+# Download X11 launcher without desktop environment from Aveely's repo
+if [ ! -f ~/.scripts/start_x11.sh ]; then
+  wget -P ~/.scripts https://raw.githubusercontent.com/MopikuAveely/Termux-Android/refs/heads/main/scripts/Termux_setup/start_x11.sh
+  chmod +x ~/.scripts/start_x11.sh
+  if [ ! -f ~/.scripts/start_x11.sh ]; then
+    echo -e "\e[0;31mStop the script because the script launcher failed to download.\e[0m"
+    echo "Rerun the script with executing: ./termux_setup.sh"
+    exit 1
+  fi
+fi
+
 # Desktop environment selection
-desktop="true"
 show_menu() {
     CHOICE=$(dialog --clear \
                 --title "SELECT YOUR DESKTOP ENVIRONMENT" \
@@ -120,9 +130,7 @@ show_menu() {
 			  thunar
 			  thunar-archive-plugin
 			)
-			script1="https://raw.githubusercontent.com/MopikuAveely/Termux-Android/refs/heads/main/scripts/Termux_setup/start_x11.sh"
-			script2="start_x11.sh"
-			desktop="false"
+			;;
     esac
 }
 

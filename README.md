@@ -129,7 +129,7 @@ After finished, to apply the change, please login-out and login-in.
   </tbody>
 <table>
 
-⚠️ Shortcut 'killx11' can potentially damages your application's data if there still running on X11, so be careful.
+⚠️ Shortcut 'killx11' can potentially damages your application's data if there still running on X11. If you want to exit from a desktop session, just look a logout botton from the desktop to exit instead.
 
 Don't run multiple desktop launchers at the same time, it's just like 'killx11' that force-close X11 server to make the new one.
   

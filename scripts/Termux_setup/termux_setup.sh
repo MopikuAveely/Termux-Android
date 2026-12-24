@@ -75,7 +75,7 @@ if [ -f ~/termux_install_failed.txt ]; then
 fi
 
 # Make .scripts directory in user's home directory
-mkdir -p ~/.scripts/
+mkdir -p ~/.scripts
 
 # Download X11 launcher without desktop environment from Aveely's repo
 if [ ! -f ~/.scripts/start_x11.sh ]; then
@@ -171,7 +171,7 @@ if [ ! -f ~/.scripts/$script2 ] && [ "$desktop" = "true" ]; then
   fi
 fi
 
-# Backup user's files .bashrc and .bash_profile to make the new files configuration
+# Backup user's files .bashrc and .bash_profile to add some new command line configuration to it
 if [ -f ~/.bashrc ] && [ ! -f ~/.bashrc_backup ]; then
   cp -p ~/.bashrc ~/.bashrc_backup
 fi
@@ -220,12 +220,12 @@ EOF
   ln -sf ~/.scripts/boot_menu.sh ~/.D
 fi
 
-# Modify .bashrc and create .bash_profile
+# Modify .bashrc and .bash_profile
 echo
 echo 'Modifying file .bashrc and creating .bash_profile...'
 
 # .bashrc
-cat << 'EOF' > ~/.bashrc
+cat << 'EOF' >> ~/.bashrc
 # Script shortcuts.
 alias xfceD="~/.scripts/startxfce4_termux.sh &"
 alias kdeD="~/.scripts/startkde_termux.sh &"
@@ -234,10 +234,11 @@ alias Xorg11="~/.scripts/start_x11.sh"
 # Command shortcuts.
 alias slist="du -ah --max-depth=1"
 alias killx11='echo "Killing Xorg11..." && kill -9 $(pgrep -f "termux.x11") 2>/dev/null'
+
 EOF
 
 # .bash_profile
-cat << 'EOF' > ~/.bash_profile
+cat << 'EOF' >> ~/.bash_profile
 # Login desktop confirmation.
 if [ -f ~/.D ]; then
   echo
@@ -254,6 +255,7 @@ clear
 if [ -f ~/.bashrc ]; then
   source ~/.bashrc
 fi
+
 EOF
 
 # Setup storage.

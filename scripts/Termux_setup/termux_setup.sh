@@ -89,6 +89,7 @@ if [ ! -f ~/.scripts/start_x11.sh ]; then
 fi
 
 # Desktop environment selection
+desktop="true"
 show_menu() {
     CHOICE=$(dialog --clear \
                 --title "SELECT YOUR DESKTOP ENVIRONMENT" \
@@ -130,6 +131,7 @@ show_menu() {
 			  thunar
 			  thunar-archive-plugin
 			)
+			desktop="false"
 			;;
     esac
 }

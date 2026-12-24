@@ -1,12 +1,24 @@
 # Termux-Android
 
-Termux is a Linux terminal environment, you can connect server via SSH, programing using Nano, Vim, and any terminal-based apps.
+Termux is a Linux terminal environment, you can connect server with SSH, programing using Nano, Vim, and any terminal-based apps.
 
 Working on desktop environment: coding with VS Code, LibreOffice for office work, and other applications (note that not all applications support Termux.)
 
 For the desktop, i recommend you to use XFCE4, also you can choose KDE Plasma as your main desktop, but, KDE Plasma is heavier than XFCE4, or none of them.
 
 (OPTIONAL) running Arch Linux ARM64 PRoot with KDE Plasma or XFCE4 desktop, (I only know two DE installation for Arch Linux.) or other Linux Distros on proot-distro for many apps support compared to Termux native.
+
+This setup automatically installing some apps likes;
+* Firefox: for the browser
+* VLC (vlc-qt): for audio and video player
+* xfce4-taskmanager: just like the name
+* Vim: a terminal-based text editor
+
+This will be installing some extra apps adapting user's choice desktop
+
+See the script [here](scripts/Termux_setup/termux_setup.sh)
+
+All of scripts launcher have GPU acceleration for the smooth user interface experience. you can see or modify them in "~/.scripts" directory.
 
 ### You can visit the official [DroidMaster repository](https://github.com/LinuxDroidMaster/Termux-Desktops?tab=readme-ov-file) for more installation details and information.
 <br>

@@ -132,6 +132,7 @@ show_menu() {
 			  thunar-archive-plugin
 			)
 			desktop="false"
+			script2="start_x11.sh"
 			;;
     esac
 }
@@ -160,7 +161,7 @@ if [ -f ~/termux_install_failed.txt ]; then
 fi
 
 # Download script launcher from Aveely's repository
-if [ "$desktop" = "true" ] && [ ! -f ~/.scripts/$script2 ]; then
+if [ ! -f ~/.scripts/$script2 ]; then
   echo -e "\e[0;32mDownloading script launcher from Aveely's repo\e[0m"
   wget -P ~/.scripts $script1
   chmod +x ~/.scripts/$script2

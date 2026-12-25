@@ -90,74 +90,80 @@ fi
 
 # Desktop environment selection
 desktop="true"
-show_menu() {
-    CHOICE=$(dialog --clear \
-                --title "SELECT YOUR DESKTOP ENVIRONMENT" \
-                --menu "It's touch screen, or you can use arrow bottons on your external key bar to select. Enter to confirm." \
-                11 45 2 \
-                1 "XFCE4" \
-                2 "KDE Plasma" \
-                --stdout)
+script2="start_x11.sh"
+if [ ! -f ~/.scripts/startxfce4_termux.sh ] || [ ! -f ~/.scripts/startkde_termux.sh ]; then
+  show_menu() {
+      CHOICE=$(dialog --clear \
+                  --title "SELECT YOUR DESKTOP ENVIRONMENT" \
+                  --menu "It's touch screen, or you can use arrow bottons on your external key bar to select. Enter to confirm." \
+                  11 45 2 \
+                  1 "XFCE4" \
+                  2 "KDE Plasma" \
+                  --stdout)
 
-    case $CHOICE in
-        1)
-            clear
-            PACKAGES=(
-              xfce4
-			  ristretto
-            )
-            script1="https://raw.githubusercontent.com/MopikuAveely/Termux-Android/refs/heads/main/scripts/Termux_setup/startxfce4_termux.sh"
-            script2="startxfce4_termux.sh"
-            ln -sf ~/.scripts/startxfce4_termux.sh ~/.D
-            ;;
-        2)
-            clear
-            PACKAGES=(
-              plasma-desktop
-              dolphin
-              konsole
-              gwenview
-              ark
-            )
-            script1="https://raw.githubusercontent.com/MopikuAveely/Termux-Android/refs/heads/main/scripts/Termux_setup/startkde_termux.sh"
-            script2="startkde_termux.sh"
-            ln -sf ~/.scripts/startkde_termux.sh ~/.D
-            ;;
-		*)
-			clear
-			PACKAGES=(
-			  ristretto
-			  xfwm4
-			  thunar
-			  thunar-archive-plugin
-			)
-			desktop="false"
-			script2="start_x11.sh"
-			;;
-    esac
-}
+      case $CHOICE in
+          1)
+              clear
+              PACKAGES=(
+                xfce4
+				ristretto
+              )
+              script1="https://raw.githubusercontent.com/MopikuAveely/Termux-Android/refs/heads/main/scripts/Termux_setup/startxfce4_termux.sh"
+              script2="startxfce4_termux.sh"
+              ln -sf ~/.scripts/startxfce4_termux.sh ~/.D
+              ;;
+          2)
+              clear
+              PACKAGES=(
+                plasma-desktop
+                dolphin
+                konsole
+                gwenview
+                ark
+              )
+              script1="https://raw.githubusercontent.com/MopikuAveely/Termux-Android/refs/heads/main/scripts/Termux_setup/startkde_termux.sh"
+              script2="startkde_termux.sh"
+              ln -sf ~/.scripts/startkde_termux.sh ~/.D
+              ;;
+		  *)
+			  clear
+			  PACKAGES=(
+			    ristretto
+			    xfwm4
+			    thunar
+			    thunar-archive-plugin
+			  )
+			  desktop="false"
+			  ;;
+      esac
+  }
 
-show_menu
+  show_menu
+  else
+    desktop="none"
+fi
 
 if [ "$desktop" = "false" ]; then
   echo -e "\e[0;33mNo desktop selected.\e[0m"
-  else
-    echo -e "\e[0;32mInstalling desktop environment...\e[0m"
+elif [ "$desktop" = "true" ]; then
+  echo -e "\e[0;32mInstalling desktop environment...\e[0m"
 fi
 
-for p in "${PACKAGES[@]}"; do
-  install_with_retries "$p" 3
-done
+if [ "$desktop" = "true" ] || [ "$desktop" = "false" ]; then
+  for p in "${PACKAGES[@]}"; do
+    install_with_retries "$p" 3
+  done
 
-if [ -f ~/termux_install_failed.txt ]; then
-  echo
-  echo -e "\e[0;31mSome packages failed to install:\e[0m"
-  cat ~/termux_install_failed.txt
-  echo -e "\e[0;33mYou can try to install the packages manually with 'pkg i packages_name'.\e[0m"
-  echo -e "\e[0;31mStop the script because some packages fails to install.\e[0m"
-  echo "Rerun the script with executing: ./termux_setup.sh"
-  rm -rf ~/termux_install_failed.txt
-  exit 1
+  if [ -f ~/termux_install_failed.txt ]; then
+    echo
+    echo -e "\e[0;31mSome packages failed to install:\e[0m"
+    cat ~/termux_install_failed.txt
+    echo -e "\e[0;33mYou can try to install the packages manually with 'pkg i packages_name'.\e[0m"
+    echo -e "\e[0;31mStop the script because some packages fails to install.\e[0m"
+    echo "Rerun the script with executing: ./termux_setup.sh"
+    rm -rf ~/termux_install_failed.txt
+    exit 1
+  fi
 fi
 
 # Download script launcher from Aveely's repository
@@ -170,15 +176,6 @@ if [ ! -f ~/.scripts/$script2 ]; then
     echo "Rerun the script with executing: ./termux_setup.sh"
     exit 1
   fi
-fi
-
-# Backup user's files .bashrc and .bash_profile to add some new command line configuration to it
-if [ -f ~/.bashrc ] && [ ! -f ~/.bashrc_backup ]; then
-  cp -p ~/.bashrc ~/.bashrc_backup
-fi
-
-if [ -f ~/.bash_profile ] && [ ! -f ~/.bash_profile_backup ]; then
-  cp -p ~/.bash_profile ~/.bash_profile_backup
 fi
 
 # Make the boot dialog if user have two scripts launcher
@@ -221,43 +218,48 @@ EOF
   ln -sf ~/.scripts/boot_menu.sh ~/.D
 fi
 
-# Modify .bashrc and .bash_profile
-echo
-echo 'Modifying file .bashrc and creating .bash_profile...'
-
-# .bashrc
-cat << 'EOF' >> ~/.bashrc
-# Script shortcuts.
-alias xfceD="~/.scripts/startxfce4_termux.sh &"
-alias kdeD="~/.scripts/startkde_termux.sh &"
-alias Xorg11="~/.scripts/start_x11.sh"
-
-# Command shortcuts.
-alias slist="du -ah --max-depth=1"
-alias killx11='echo "Killing Xorg11..." && kill -9 $(pgrep -f "termux.x11") 2>/dev/null'
-
-EOF
-
-# .bash_profile
-cat << 'EOF' >> ~/.bash_profile
-# Login desktop confirmation.
-if [ -f ~/.D ]; then
+# Backup user's files .bashrc and .bash_profile to add some new command line configuration to it
+if [ -f ~/.bashrc ] && [ ! -f ~/.bashrc_backup ]; then
+  cp -p ~/.bashrc ~/.bashrc_backup
   echo
-  read -p "Login desktop? (y/N): " -n 1 -r
-  if [[ $REPLY =~ ^[Yy]$ ]]; then
-    clear
-    echo "Entering desktop mode..."
-    ~/.D
-  fi
-fi
-clear
+  echo 'Modifying file .bashrc and creating .bash_profile...'
+  # .bashrc
+  cat << 'EOF' >> ~/.bashrc
 
-# Calling .bashrc if the file exists.
-if [ -f ~/.bashrc ]; then
-  source ~/.bashrc
-fi
+  # Script shortcuts.
+  alias xfceD="~/.scripts/startxfce4_termux.sh &"
+  alias kdeD="~/.scripts/startkde_termux.sh &"
+  alias Xorg11="~/.scripts/start_x11.sh"
 
+  # Command shortcuts.
+  alias slist="du -ah --max-depth=1"
+  alias killx11='echo "Killing Xorg11..." && kill -9 $(pgrep -f "termux.x11") 2>/dev/null'
 EOF
+fi
+
+if [ -f ~/.bash_profile ] && [ ! -f ~/.bash_profile_backup ]; then
+  cp -p ~/.bash_profile ~/.bash_profile_backup
+  # .bash_profile
+  cat << 'EOF' >> ~/.bash_profile
+
+  # Login desktop confirmation.
+  if [ -f ~/.D ]; then
+    echo
+    read -p "Login desktop? (y/N): " -n 1 -r
+    if [[ $REPLY =~ ^[Yy]$ ]]; then
+      clear
+      echo "Entering desktop mode..."
+      ~/.D
+    fi
+  fi
+  clear
+
+  # Calling .bashrc if the file exists.
+  if [ -f ~/.bashrc ]; then
+    source ~/.bashrc
+  fi
+EOF
+fi
 
 # Setup storage.
 if [ ! -d ~/storage ]; then

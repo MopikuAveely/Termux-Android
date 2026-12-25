@@ -1,9 +1,8 @@
 #!/data/data/com.termux/files/usr/bin/bash
 clear
 
-# Update and install needed packages
-# --- safer shell options (no -e so we can handle errors) ---
-set -u
+# Update and install packages
+set -e
 trap 'echo "Script terminated unexpectedly"; exit 1' ERR
 
 # Helper: install with retries
@@ -219,9 +218,9 @@ EOF
 fi
 
 # Backup user's files .bashrc and .bash_profile to add some new command line configuration to it
-if [ ! -f ~/.bashrc_backup ] && [ ! -f ~/.scripts/.b ]; then
+if [ ! -f ~/.scripts/.b ]; then
   if [ -f ~/.bashrc ]; then
-    cp -p ~/.bashrc ~/.bashrc_backup
+    cat ~/.bashrc >> ~/.bashrc_backup
 	echo
 	echo 'Modifying file .bashrc'
     else
@@ -231,7 +230,6 @@ if [ ! -f ~/.bashrc_backup ] && [ ! -f ~/.scripts/.b ]; then
   touch ~/.scripts/.b
   # .bashrc
   cat << 'EOF' >> ~/.bashrc
-
   # Script shortcuts.
   alias xfceD="~/.scripts/startxfce4_termux.sh &"
   alias kdeD="~/.scripts/startkde_termux.sh &"
@@ -240,12 +238,13 @@ if [ ! -f ~/.bashrc_backup ] && [ ! -f ~/.scripts/.b ]; then
   # Command shortcuts.
   alias slist="du -ah --max-depth=1"
   alias killx11='echo "Killing Xorg11..." && kill -9 $(pgrep -f "termux.x11") 2>/dev/null'
+  
 EOF
 fi
 
-if [ ! -f ~/.bash_profile_backup ] && [ ! -f ~/.scripts/.bp ]; then
+if [ ! -f ~/.scripts/.bp ]; then
   if [ -f ~/.bash_profile ]; then
-    cp -p ~/.bash_profile ~/.bash_profile_backup
+    cat ~/.bash_profile >> ~/.bash_profile_backup
 	echo
 	echo 'Modifying file .bash_profile'
 	else
@@ -255,7 +254,6 @@ if [ ! -f ~/.bash_profile_backup ] && [ ! -f ~/.scripts/.bp ]; then
   touch ~/.scripts/.bp
   # .bash_profile
   cat << 'EOF' >> ~/.bash_profile
-
   # Login desktop confirmation.
   if [ -f ~/.D ]; then
     echo
@@ -272,6 +270,7 @@ if [ ! -f ~/.bash_profile_backup ] && [ ! -f ~/.scripts/.bp ]; then
   if [ -f ~/.bashrc ]; then
     source ~/.bashrc
   fi
+  
 EOF
 fi
 

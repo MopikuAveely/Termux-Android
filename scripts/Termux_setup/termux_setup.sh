@@ -219,10 +219,16 @@ EOF
 fi
 
 # Backup user's files .bashrc and .bash_profile to add some new command line configuration to it
-if [ -f ~/.bashrc ] && [ ! -f ~/.bashrc_backup ]; then
-  cp -p ~/.bashrc ~/.bashrc_backup
-  echo
-  echo 'Modifying file .bashrc and creating .bash_profile...'
+if [ ! -f ~/.bashrc_backup ] && [ ! -f ~/.scripts/.b ]; then
+  if [ -f ~/.bashrc ]; then
+    cp -p ~/.bashrc ~/.bashrc_backup
+	echo
+	echo 'Modifying file .bashrc'
+    else
+      echo
+      echo 'Making a new file .bashrc'
+  fi
+  touch ~/.scripts/.b
   # .bashrc
   cat << 'EOF' >> ~/.bashrc
 
@@ -237,8 +243,16 @@ if [ -f ~/.bashrc ] && [ ! -f ~/.bashrc_backup ]; then
 EOF
 fi
 
-if [ -f ~/.bash_profile ] && [ ! -f ~/.bash_profile_backup ]; then
-  cp -p ~/.bash_profile ~/.bash_profile_backup
+if [ ! -f ~/.bash_profile_backup ] && [ ! -f ~/.scripts/.bp ]; then
+  if [ -f ~/.bash_profile ]; then
+    cp -p ~/.bash_profile ~/.bash_profile_backup
+	echo
+	echo 'Modifying file .bash_profile'
+	else
+	  echo
+	  echo 'Making a new file .bash_profile'
+  fi
+  touch ~/.scripts/.bp
   # .bash_profile
   cat << 'EOF' >> ~/.bash_profile
 
